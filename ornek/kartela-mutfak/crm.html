@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Kartela Mutfak · Örnek yönetim paneli · DigitaraLab</title><style>@font-face{font-family:Montserrat;src:url(../fonts/Montserrat.ttf);font-weight:100 900}@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:#0f0b18;color:#efe9f7;font-size:14px}
+.demo{background:#8b6cf6;color:#fff;text-align:center;padding:7px;font-size:13px}.demo a{color:#fff;text-decoration:underline}
+.app{display:flex;min-height:calc(100vh - 32px)}
+aside{width:220px;background:#0b0812;border-right:1px solid #241b36;padding:18px 12px;flex:none}
+aside .lg{font-family:Montserrat,system-ui;font-weight:800;font-size:17px;padding:0 10px 18px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#a79fb7;padding:11px 12px;border-radius:10px;font:inherit;cursor:pointer;margin-bottom:2px}
+aside button.on{background:#8b6cf633;color:#fff}
+main{flex:1;padding:22px 26px;overflow:auto}
+h1{font-family:Montserrat,system-ui;font-size:22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.k{background:#1a1428;border:1px solid #2c2242;border-radius:14px;padding:14px 16px}.k small{color:#a79fb7}.k b{display:block;font-family:Montserrat;font-size:26px;margin-top:2px}
+table{width:100%;border-collapse:collapse;background:#1a1428;border-radius:14px;overflow:hidden}
+th{text-align:left;color:#a79fb7;font-weight:500;font-size:12px;padding:11px 12px;background:#150f22}
+td{padding:11px 12px;border-top:1px solid #2a2140}
+.p{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.btn{background:#8b6cf6;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-family:Inter,system-ui;font-size:14px;font-weight:600;cursor:pointer}
+.btn.s{background:#2c2242;padding:5px 10px;font-size:12px}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{background:#150f22;border:1px solid #241b36;border-radius:14px;padding:12px;min-height:300px}
+.col h3{font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between}
+.it{background:#1f1830;border:1px solid #2c2242;border-radius:10px;padding:10px;margin-bottom:9px}
+.it small{color:#a79fb7;display:block;margin:3px 0 7px}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:9}.modal.on{display:grid}
+.box{background:#1a1428;border:1px solid #2c2242;border-radius:16px;padding:22px;width:min(420px,92vw);display:grid;gap:10px}
+input,select{padding:11px;border-radius:10px;border:1px solid #2c2242;background:#0f0b18;color:#efe9f7;font:inherit}
+.toast{position:fixed;right:20px;bottom:20px;background:#1f8f4e;color:#fff;padding:12px 16px;border-radius:12px;display:none}
+@media(max-width:800px){aside{display:none}.kpi{grid-template-columns:1fr 1fr}.kb{grid-template-columns:1fr 1fr}main{padding:14px}table{font-size:12px}}
+</style></head><body>
+<div class="demo">Örnek panel · Kartela Mutfak için DigitaraLab tarafından hazırlandı · Veriler örnektir, butonlara basıp deneyebilirsiniz · <a href="#" onclick="sifirla()">Sıfırla</a> · <a href="index.html">Örnek site</a></div>
+<div class="app"><aside><div class="lg">Kartela <span>Mutfak</span></div><button data-v="panel" onclick="nav('panel')">Sipariş akışı</button><button data-v="garanti" onclick="nav('garanti')">Haftalık takvim</button><button data-v="musteriler" onclick="nav('musteriler')">Müşteriler</button><div style="margin-top:30px;padding:10px;font-size:12px;color:#6d6385">Telefon, tablet ve bilgisayardan aynı veriler.</div></aside><main></main></div>
+<div class="modal" onclick="if(event.target==this)this.classList.remove('on')"><form class="box" name="y" onsubmit="event.preventDefault();kaydet()"><h3>Yeni talep</h3>
+<input name="ad" placeholder="Müşteri adı"><input name="arac" placeholder="Semt / not"><select name="islem"><option>Mutfak dolabı</option><option>Banyo dolabı</option><option>Giyinme odası</option><option>Özel mobilya</option></select><button class="btn">Kaydet</button></form></div>
+<div class="toast"></div><script>window.CFG={"slug": "kartela-mutfak", "tur": "mobilya", "data": {"isler": [{"ad": "Elif K.", "is": "Mutfak dolabı", "not": "Maltepe · 2 kapak seçeneği gönderildi", "asama": "Teklif"}, {"ad": "Murat A.", "is": "Ray dolap", "not": "Kadıköy · fiyat bekleniyor", "asama": "Teklif"}, {"ad": "Seda T.", "is": "Giyinme odası", "not": "Kartal · 3D çizim hazır", "asama": "Teklif"}, {"ad": "Okan Y.", "is": "Mutfak dolabı", "not": "Ataşehir · Perşembe 14:00", "asama": "Ölçü"}, {"ad": "Gül S.", "is": "Banyo dolabı", "not": "Bostancı · Cuma 10:30", "asama": "Ölçü"}, {"ad": "Arda B.", "is": "Mutfak dolabı", "not": "Pendik · CNC kesim tamam", "asama": "Üretim"}, {"ad": "Nil D.", "is": "Gardırop", "not": "Üsküdar · kapaklar boyada", "asama": "Üretim"}, {"ad": "Cem E.", "is": "Mutfak dolabı", "not": "Maltepe · Salı, 2 kişilik ekip", "asama": "Montaj"}], "takvim": [["Pazartesi", "Pendik · mutfak üretimi", "Atölye"], ["Salı", "Maltepe · mutfak montajı", "Ekip 1"], ["Perşembe", "Ataşehir · ölçü", "Ekip 2"], ["Cuma", "Bostancı · ölçü", "Ekip 2"], ["Cumartesi", "Üsküdar · gardırop montajı", "Ekip 1"]]}};
+const C=window.CFG, KEY='dl_crm_'+C.slug;
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||C.data;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const col={'Bekliyor':'#f4b23c','Onaylandı':'#8b6cf6','Teslim edildi':'#1f8f4e','Hatırlatma gönderildi':'#1f8f4e','Yaklaşıyor':'#f4b23c','Teklif':'#cfbbfb','Ölçü':'#f4b23c','Üretim':'#8b6cf6','Montaj':'#1f8f4e'};
+const pill=s=>`<span class="p" style="background:${col[s]||'#a79fb7'}33;color:${col[s]||'#a79fb7'}">${s}</span>`;
+const $=q=>document.querySelector(q);
+function toast(t){const e=$('.toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function nav(v){document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));V[v]()}
+const V={};
+if(C.tur=='oto'){
+ V.panel=()=>{const g=S.musteri.filter(m=>m.garanti&&m.durum!='Hatırlatma gönderildi').length;
+  $('main').innerHTML=`<h1>Bugün <button class="btn" onclick="yeni()">+ Yeni randevu</button></h1>
+  <div class="kpi"><div class="k"><small>Bugünkü randevu</small><b>${S.randevu.length}</b></div><div class="k"><small>Onay bekleyen</small><b style="color:#f4b23c">${S.randevu.filter(r=>r.durum=='Bekliyor').length}</b></div><div class="k"><small>Garanti/bakım yaklaşan</small><b style="color:#cfbbfb">${g}</b></div><div class="k"><small>Bu ay tamamlanan</small><b style="color:#1f8f4e">${S.tamam}</b></div></div>
+  <table><tr><th>Saat</th><th>Müşteri</th><th>Araç</th><th>İşlem</th><th>Durum</th><th></th></tr>${S.randevu.map((r,i)=>`<tr><td>${r.saat}</td><td>${r.ad}</td><td>${r.arac}</td><td>${r.islem}</td><td>${pill(r.durum)}</td><td><button class="btn s" onclick="ilerle(${i})">${r.durum=='Bekliyor'?'Onayla':r.durum=='Onaylandı'?'Teslim et':'✓'}</button></td></tr>`).join('')}</table>`};
+ V.garanti=()=>{$('main').innerHTML=`<h1>Garanti ve bakım hatırlatmaları</h1><p style="color:#a79fb7;margin:-6px 0 14px">Sistem, kontrol tarihi yaklaşan müşteriye hazır mesajı tek dokunuşla gönderir.</p>
+  <table><tr><th>Müşteri</th><th>Araç</th><th>Uygulama</th><th>Kontrol tarihi</th><th>Durum</th><th></th></tr>${S.musteri.map((m,i)=>`<tr><td>${m.ad}</td><td>${m.arac}</td><td>${m.uyg}</td><td>${m.garanti||'—'}</td><td>${pill(m.durum)}</td><td>${m.durum=='Yaklaşıyor'?`<button class="btn s" onclick="hatirlat(${i})">Hatırlat</button>`:''}</td></tr>`).join('')}</table>`};
+ V.musteriler=()=>{$('main').innerHTML=`<h1>Müşteriler</h1><table><tr><th>Müşteri</th><th>Araç</th><th>Son uygulama</th><th>Toplam ziyaret</th></tr>${S.musteri.map(m=>`<tr><td>${m.ad}</td><td>${m.arac}</td><td>${m.uyg}</td><td>${m.ziyaret}</td></tr>`).join('')}</table>`};
+ window.ilerle=i=>{const r=S.randevu[i];r.durum=r.durum=='Bekliyor'?'Onaylandı':r.durum=='Onaylandı'?'Teslim edildi':r.durum;if(r.durum=='Teslim edildi'){S.tamam++;toast('Müşteriye "aracınız hazır" mesajı gönderildi (örnek)')}save();V.panel()};
+ window.hatirlat=i=>{S.musteri[i].durum='Hatırlatma gönderildi';save();toast('Hatırlatma mesajı gönderildi (örnek)');V.garanti()};
+ window.yeni=()=>$('.modal').classList.add('on');
+ window.kaydet=()=>{const f=document.forms.y;S.randevu.push({saat:f.saat.value||'17:00',ad:f.ad.value||'Yeni müşteri',arac:f.arac.value||'—',islem:f.islem.value,durum:'Bekliyor'});save();$('.modal').classList.remove('on');V.panel()};
+} else {
+ const A=['Teklif','Ölçü','Üretim','Montaj'];
+ V.panel=()=>{$('main').innerHTML=`<h1>Sipariş akışı <button class="btn" onclick="yeni()">+ Yeni talep</button></h1>
+  <div class="kpi">${A.map(a=>`<div class="k"><small>${a}</small><b style="color:${col[a]}">${S.isler.filter(x=>x.asama==a).length}</b></div>`).join('')}</div>
+  <div class="kb">${A.map(a=>`<div class="col"><h3><span style="color:${col[a]}">● ${a}</span></h3>${S.isler.map((x,i)=>x.asama==a?`<div class="it"><b>${x.ad}</b><small>${x.is} · ${x.not}</small>${a!='Montaj'?`<button class="btn s" onclick="ilerle(${i})">Sonraki aşama →</button>`:'<span class="p" style="background:#1f8f4e33;color:#1f8f4e">Montaj planlandı</span>'}</div>`:'').join('')}</div>`).join('')}</div>`};
+ V.musteriler=()=>{$('main').innerHTML=`<h1>Müşteriler</h1><table><tr><th>Müşteri</th><th>İş</th><th>Aşama</th><th>Not</th></tr>${S.isler.map(x=>`<tr><td>${x.ad}</td><td>${x.is}</td><td>${pill(x.asama)}</td><td>${x.not}</td></tr>`).join('')}</table>`};
+ V.garanti=()=>{$('main').innerHTML=`<h1>Bu haftanın takvimi</h1><table><tr><th>Gün</th><th>İş</th><th>Ekip</th></tr>${S.takvim.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('')}</table>`};
+ window.ilerle=i=>{const x=S.isler[i];x.asama=A[A.indexOf(x.asama)+1];save();toast('Müşteriye "'+x.asama+' aşamasına geçildi" bilgisi gönderildi (örnek)');V.panel()};
+ window.yeni=()=>$('.modal').classList.add('on');
+ window.kaydet=()=>{const f=document.forms.y;S.isler.unshift({ad:f.ad.value||'Yeni müşteri',is:f.islem.value,not:f.arac.value||'Yeni talep',asama:'Teklif'});save();$('.modal').classList.remove('on');V.panel()};
+}
+window.sifirla=()=>{localStorage.removeItem(KEY);location.reload()};
+nav('panel');
+</script></body></html>
